@@ -33,3 +33,7 @@ This is how `psb` will work overall
 * Its responsibility of worker to keep track of query performance numbers and record those details.
 * When workers are done (OR optional Ctrl-C handler is executed) main goroutine grabs performance numbers from all workers. It then merges them to prepare summary and detailed report.
 * Prints detailed report and exits.
+
+#### Handling timestamps and support of query types
+* Input `obs-queries.csv` uses 13digit timestamp. i.e. its providing it in milliseconds. I am thinking of assuming that input timestamps will always be in milliseconds and fixing my parsing to that.
+* All the queries in this file are range queries. Changing from range queries to instant queries is not big thing to do, but again, for 1st iteration, I am thinking of fixing the query type to range-query.
