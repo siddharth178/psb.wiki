@@ -1,5 +1,3 @@
-# Welcome to the psb wiki!
-
 ## Draft design
 `psb` can be used to benchmark PromQL query performance across multiple workers/clients against a Promscale instance.
 
