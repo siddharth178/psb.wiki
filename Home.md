@@ -28,11 +28,12 @@ For benchmarking Promscale, I am thinking that most of the queries will need som
 This is how `psb` will work overall
 * Parse input flags
 * Read queries from input and keep them ready for distribution to workers
-* Based on input start workers. Each worker is 1 go-routine.
-* Based on user input, each worker will run for N iterations or for D duration. Main goroutine will wait for all workers to finish their job or Ctrl-C.
-* Its responsibility of worker to keep track of query performance numbers and record those details.
-* When workers are done (OR optional Ctrl-C handler is executed) main goroutine grabs performance numbers from all workers. It then merges them to prepare summary and detailed report.
-* Prints detailed report and exits.
+* For every query in input
+  - Based on input start workers. Each worker is 1 go-routine.
+  - Each worker will run for N iterations or for D duration with that same query
+  - Its responsibility of worker to keep track of query performance numbers and record those details.
+  - Once done, report will be generated and printed. Then we move to next query.
+* Main goroutine will wait for all workers to finish their job with all queries or Ctrl-C.
 
 #### Handling timestamps and support of query types
 * Input `obs-queries.csv` uses 13digit timestamp. i.e. its providing it in milliseconds. I am thinking of assuming that input timestamps will always be in milliseconds and fixing my parsing to that.
