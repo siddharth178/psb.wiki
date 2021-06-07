@@ -29,6 +29,7 @@ For benchmarking Promscale, I am thinking that most of the queries will need som
 This is how `psb` will work overall
 * Parse input flags
 * Read queries from input and keep them ready for distribution to workers
+* Before putting all the load to given server, we will call Promscale's health check API. It that works well, we will go ahead and start workers and benchmarks.
 * For every query in input
   - Based on input start workers. Each worker is 1 go-routine.
   - Each worker will run for N iterations or for D duration with that same query
