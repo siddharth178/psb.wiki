@@ -17,7 +17,6 @@ psb
   -c number of concurrent workers/clients to spawn
   -t time out duration for which client will wait for result
   -cpus how many CPUs from local machine to be used
-  -show-details to indicate if we want detailed query level report
 ```
 
 ### Design details
