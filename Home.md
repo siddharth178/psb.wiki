@@ -5,12 +5,14 @@ I am building a tool called `psb` to benchmark PromQL query performance across m
 * `psb` will need following input
   - Query file path
   - Number of workers to spawn
-  - Number of iterations to do over given set of queries OR duration for which tool should keep running those set of queries
+  - Number of iterations to do over given set of queries OR duration for which tool should keep running those set of queries. Duration is not a high priority as anyone can hit ctrl-c to stop the benchmark.
   - Max query execution time to wait for. It will be used as http client timeout.
+  - Server details
 
 * Actual CLI will look like this
 ```
 psb
+  -u Promscale server URL
   -f query file path
   -i number of iterations
   -d duration for which benchmark should run. If this is provided, -i will be ignored.
